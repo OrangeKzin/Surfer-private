@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Защита дизайна на Wildberries — поиск нарушителей и доказательства</title>
+  <meta name="description" content="Автоматический поиск карточек-нарушителей на Wildberries, фиксация доказательств, сбор реквизитов продавцов, претензии и пакеты документов для суда.">
+  <meta property="og:title" content="Защита дизайна на Wildberries">
+  <meta property="og:description" content="Находим воров вашего принта, собираем доказательства и готовим документы для защиты прав.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%237320a7'/><path d='M50 20l26 11v20c0 16-11 26-26 31-15-5-26-15-26-31V31l26-11z' fill='none' stroke='%23fff' stroke-width='6'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="На главную">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100" width="34" height="34"><rect width="100" height="100" rx="22" fill="#7320a7"/><path d="M50 20l26 11v20c0 16-11 26-26 31-15-5-26-15-26-31V31l26-11z" fill="none" stroke="#fff" stroke-width="6"/><path d="M38 49l9 9 16-18" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>Дизайн под защитой</strong>
+          <small>поиск нарушителей на WB</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#problem">Проблема</a>
+        <a href="#how">Как работает</a>
+        <a href="#features">Возможности</a>
+        <a href="#results">Результаты</a>
+        <a href="#faq">Вопросы</a>
+        <a class="nav-cta" href="#contact">Обсудить кейс</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow hero-glow--one" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow--two" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy" data-reveal>
+          <span class="eyebrow">Защита прав на дизайн и контент</span>
+          <h1>Находим воров вашего дизайна <span class="grad-text">на Wildberries</span> и доводим до результата</h1>
+          <p class="lead">
+            Автопоиск карточек-нарушителей по бренду и ключевым словам, скриншоты-доказательства с датой,
+            юридические реквизиты продавцов, претензии и готовые пакеты документов для суда.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Обсудить кейс</a>
+            <a class="btn btn-ghost" href="#how">Как это работает</a>
+          </div>
+          <ul class="hero-points">
+            <li>Поиск по бренду, продавцу и ключевым словам</li>
+            <li>Доказательства, которые не «сгорят» к суду</li>
+            <li>Контроль статуса нарушителей до снятия</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual" data-reveal>
+          <div class="mock">
+            <div class="mock-top">
+              <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+              <span class="mock-title">Реестр нарушителей</span>
+            </div>
+            <div class="mock-stats">
+              <div class="mock-stat">
+                <span class="mock-value" data-count="273">0</span>
+                <span class="mock-label">карточек найдено</span>
+              </div>
+              <div class="mock-stat mock-stat--magenta">
+                <span class="mock-value" data-count="134">0</span>
+                <span class="mock-label">продавцов в реестре</span>
+              </div>
+            </div>
+            <div class="mock-table" aria-hidden="true">
+              <div class="mock-row mock-row--head"><span>Поставщик</span><span>Статус</span><span>Доказательство</span></div>
+              <div class="mock-row"><span class="mock-shop">Магазин №14</span><span class="badge badge-green">Снято</span><span class="mock-shot">PNG + дата</span></div>
+              <div class="mock-row"><span class="mock-shop">Магазин №27</span><span class="badge badge-orange">В работе</span><span class="mock-shot">PNG + дата</span></div>
+              <div class="mock-row"><span class="mock-shop">Магазин №35</span><span class="badge badge-purple">Заменено</span><span class="mock-shot">PNG + дата</span></div>
+            </div>
+            <div class="mock-footer">
+              <span class="pulse"></span> Мониторинг продолжается
+            </div>
+          </div>
+          <div class="float-card float-card--top">
+            <strong>114</strong>
+            <span>пакетов документов</span>
+          </div>
+          <div class="float-card float-card--bottom">
+            <strong>54</strong>
+            <span>определения суда</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Ключевые показатели">
+      <div class="container stats-grid">
+        <div class="stat" data-reveal>
+          <span class="stat-value" data-count="273">0</span>
+          <span class="stat-label">карточек нарушителей найдено</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat-value" data-count="134">0</span>
+          <span class="stat-label">продавцов с реквизитами</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat-value" data-count="114">0</span>
+          <span class="stat-label">судебных пакетов собрано</span>
+        </div>
+        <div class="stat" data-reveal>
+          <span class="stat-value" data-count="54">0</span>
+          <span class="stat-label">определений суда получено</span>
+        </div>
+      </div>
+      <p class="container stats-note">Данные по одному действующему проекту на 24.11.2026. Цифры обезличены.</p>
+    </section>
+
+    <section class="section" id="problem">
+      <div class="container two-col">
+        <div data-reveal>
+          <span class="eyebrow eyebrow--orange">Знакомая картина</span>
+          <h2>Ваш принт уже продают десятки магазинов. А вы узнаёте об этом случайно</h2>
+          <p class="section-lead">
+            Копируют дизайн, демпингуют ценой, размывают бренд и уводят ваших клиентов.
+            Ручной поиск по Wildberries съедает дни, а скриншоты без даты и контекста плохо работают в споре.
+          </p>
+          <ul class="pain-list">
+            <li><span class="pain-ico">01</span> Воры меняют карточки и прячутся от поиска</li>
+            <li><span class="pain-ico">02</span> Доказательства теряются или оформлены неправильно</li>
+            <li><span class="pain-ico">03</span> Непонятно, кто продаёт: продавец, юрлицо, ИНН</li>
+            <li><span class="pain-ico">04</span> Документы для суда собираются вручную и с ошибками</li>
+          </ul>
+        </div>
+        <div class="solution-card" data-reveal>
+          <span class="eyebrow">Что даёт система</span>
+          <h3>Один процесс вместо ручной рутины</h3>
+          <ul class="check-list">
+            <li>Находит карточки по бренду и ключевым словам</li>
+            <li>Делает скриншоты с фиксацией даты и артикула</li>
+            <li>Подтягивает юр. данные и контакты продавца</li>
+            <li>Формирует претензию и обращения в кабинет WB</li>
+            <li>Собирает пакет приложений для Мосгорсуда</li>
+            <li>Ведёт историю: было в продаже, снято, заменено</li>
+          </ul>
+          <a class="link-arrow" href="#features">Смотреть возможности <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint" id="how">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow eyebrow--purple">Как это работает</span>
+          <h2>От находки до готового пакета документов</h2>
+          <p class="section-lead">Процесс выстроен так, чтобы каждый шаг оставлял след, пригодный для претензии и суда.</p>
+        </div>
+        <div class="steps">
+          <article class="step" data-reveal>
+            <span class="step-num">01</span>
+            <h3>Поиск нарушителей</h3>
+            <p>Сканируем бренд, магазин или ключевые слова. Собираем карточки, продавцов и связи с вашими артикулами.</p>
+          </article>
+          <article class="step" data-reveal>
+            <span class="step-num">02</span>
+            <h3>Фиксация доказательств</h3>
+            <p>Скриншоты карточек с датой и артикулом. Всё складывается в структуру проекта, а не в случайную папку.</p>
+          </article>
+          <article class="step" data-reveal>
+            <span class="step-num">03</span>
+            <h3>Юридические данные</h3>
+            <p>Ищем продавца, юрлицо, ИНН и адрес. Реквизиты привязываются к каждому нарушению в реестре.</p>
+          </article>
+          <article class="step" data-reveal>
+            <span class="step-num">04</span>
+            <h3>Претензия и обращение</h3>
+            <p>Готовим претензию и синхронизируем обращения в кабинете продавца Wildberries, отслеживаем ответы.</p>
+          </article>
+          <article class="step" data-reveal>
+            <span class="step-num">05</span>
+            <h3>Пакет для суда</h3>
+            <p>Собираем приложения, список нарушений и PDF-пакеты. Всё по дизайнам и приложениям, без ручной склейки.</p>
+          </article>
+          <article class="step" data-reveal>
+            <span class="step-num">06</span>
+            <h3>Контроль результата</h3>
+            <p>Повторно проверяем статус: в продаже, удалено или заменено. История не теряется между прогонами.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow eyebrow--orange">Возможности</span>
+          <h2>Не только «найти», но и довести до снятия</h2>
+          <p class="section-lead">Инструменты закрывают весь цикл защиты дизайна — от первой находки до судебного комплекта.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature" data-reveal>
+            <span class="feature-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Автопоиск по бренду</h3>
+            <p>Находит карточки, где используется ваш бренд или похожий дизайн, включая чужие магазины.</p>
+          </article>
+          <article class="feature" data-reveal>
+            <span class="feature-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="10" r="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 18 5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Скриншоты-доказательства</h3>
+            <p>Карточка, продавец, цена и дата — в одном файле. Снимки складываются по продавцам и артикулам.</p>
+          </article>
+          <article class="feature" data-reveal>
+            <span class="feature-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 20v-6a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <h3>Реквизиты продавцов</h3>
+            <p>Юрлицо, ИНН, адрес и регистрационные данные привязываются к нарушителю автоматически.</p>
+          </article>
+          <article class="feature" data-reveal>
+            <span class="feature-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26"><path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 13h7M9 17h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Претензии и документы</h3>
+            <p>DOCX/PDF-претензии, списки нарушений и пакеты приложений по вашим дизайнам и артикулам.</p>
+          </article>
+          <article class="feature" data-reveal>
+            <span class="feature-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Обращения в WB</h3>
+            <p>Синхронизация обращений из кабинета продавца: статусы, ответы и история по каждому нарушению.</p>
+          </article>
+          <article class="feature" data-reveal>
+            <span class="feature-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3l8 4v6c0 4-3.5 7-8 8-4.5-1-8-4-8-8V7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8 12 3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Данные остаются у вас</h3>
+            <p>Приложение работает локально на Windows. Реестр, скриншоты и документы хранятся в папке проекта.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark" id="results">
+      <div class="container">
+        <div class="section-head section-head--light" data-reveal>
+          <span class="eyebrow eyebrow--light">Результаты</span>
+          <h2>Не обещания, а реестр с историей</h2>
+          <p class="section-lead">Каждое действие фиксируется: найдено, снято, заменено, отправлено в суд. Ниже — обезличенная статистика проекта.</p>
+        </div>
+        <div class="results-grid">
+          <div class="results-card" data-reveal>
+            <div class="results-big">
+              <span class="results-value" data-count="191">0</span>
+              <span class="results-value-label">карточек устранено</span>
+            </div>
+            <p>Удалены или заменены продавцами в ходе работы.</p>
+            <div class="bar">
+              <span class="bar-seg bar-seg--green" style="--w: 67%"></span>
+            </div>
+            <div class="bar-legend">
+              <span><i class="dot-legend dot-legend--green"></i>147 удалено</span>
+              <span><i class="dot-legend dot-legend--purple"></i>44 заменено</span>
+            </div>
+          </div>
+          <div class="results-card" data-reveal>
+            <div class="results-big">
+              <span class="results-value" data-count="80">0</span>
+              <span class="results-value-label">в работе сейчас</span>
+            </div>
+            <p>Карточки в продаже: претензии, обращения и контроль статуса.</p>
+            <div class="bar">
+              <span class="bar-seg bar-seg--orange" style="--w: 28%"></span>
+            </div>
+            <div class="bar-legend">
+              <span><i class="dot-legend dot-legend--orange"></i>80 в продаже</span>
+              <span><i class="dot-legend dot-legend--grey"></i>13 новых</span>
+            </div>
+          </div>
+          <div class="results-card results-card--accent" data-reveal>
+            <div class="results-big">
+              <span class="results-value" data-count="114">0</span>
+              <span class="results-value-label">пакетов документов</span>
+            </div>
+            <p>Собраны PDF-пакеты по приложениям и списки нарушений для суда.</p>
+            <div class="results-chips">
+              <span class="chip chip--green">54 определения</span>
+              <span class="chip chip--purple">55 дизайнов</span>
+            </div>
+          </div>
+        </div>
+        <p class="results-note">Статистика по действующему проекту на 24.11.2026. Названия магазинов и продавцов скрыты.</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container faq-wrap">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow eyebrow--purple">Вопросы</span>
+          <h2>Коротко о важном</h2>
+        </div>
+        <div class="faq" data-reveal>
+          <details class="faq-item">
+            <summary>Это законно — собирать данные продавцов?</summary>
+            <p>Мы работаем с публично доступной информацией карточек Wildberries и готовим доказательственную базу. Итоговые процессуальные документы проверяет юрист.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Куда уходят данные и скриншоты?</summary>
+            <p>Всё хранится локально в папке проекта на вашем компьютере: реестр, скриншоты, реквизиты и документы. Облачный сервис не используется.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Можно решить без суда?</summary>
+            <p>Часто достаточно претензии и обращений в кабинет продавца Wildberries: карточки снимают или продавец меняет дизайн. Если нет — пакет документов уже готов для следующего шага.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Что получаю на выходе?</summary>
+            <p>Реестр нарушителей с историей, скриншоты-доказательства, юр. данные продавцов, претензии, списки нарушений и PDF-пакеты приложений.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Работает только с Wildberries?</summary>
+            <p>Основной фокус — Wildberries. Каталог Ozon уже поддерживается в части карточек и характеристик, развитие продолжается.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Сколько это занимает?</summary>
+            <p>Зависит от количества карточек и продавцов. Первый прогон по бренду может идти долго, но дальше система проверяет только изменения и новые находки.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section" id="contact">
+      <div class="container cta-card" data-reveal>
+        <div class="cta-copy">
+          <span class="eyebrow eyebrow--light">Начнём с вашего бренда</span>
+          <h2>Покажем, кто уже продаёт ваш дизайн</h2>
+          <p>Расскажите про бренд или принт — предложим план проверки и покажем, как будет выглядеть отчёт.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-light" href="mailto:hello@example.com?subject=Защита%20дизайна%20на%20Wildberries">Написать нам</a>
+          <a class="btn btn-outline-light" href="https://t.me/your_channel">Telegram</a>
+          <p class="cta-note">Замените контакты в <code>index.html</code>: <code>hello@example.com</code> и Telegram-ссылку.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Дизайн под защитой</strong>
+        <p>Поиск нарушителей, доказательства и документы для защиты прав на дизайн.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Навигация в подвале">
+        <a href="#problem">Проблема</a>
+        <a href="#how">Как работает</a>
+        <a href="#features">Возможности</a>
+        <a href="#results">Результаты</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026. Все права защищены.</span>
+      <span>Информация на сайте не является публичной офертой. Итоговую правовую оценку проводит юрист.</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
