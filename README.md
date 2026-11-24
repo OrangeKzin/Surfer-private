@@ -20,21 +20,20 @@
    Сейчас данные взяты из проекта на 24.11.2026 и обезличены.
 3. При необходимости поправьте юридическую оговорку в подвале.
 
-## Публикация: приватный GitHub + Cloudflare Pages + Access
+## Публикация: приватный GitHub + Cloudflare Workers + Access
 
 GitHub Pages на Free-аккаунте не работает с приватным репозиторием, а пароля у Pages нет.
 Поэтому используем связку, которая закрывает и код, и сам сайт бесплатно:
 
 - репозиторий на GitHub — **Private**;
-- хостинг — **Cloudflare Pages** (подключается к приватному репо);
+- хостинг — **Cloudflare Workers** (Workers Builds подключается к приватному репо);
 - доступ к сайту — **Cloudflare Access** (вход по e-mail и одноразовому коду).
 
-Собственный домен для этого не обязателен: Access можно включить даже для `*.pages.dev`
-(Cloudflare Pages → Settings → Enable access policy).
+Домен не обязателен: Access теперь можно включить прямо для Worker и его `*.workers.dev`.
 
 ### 1. Приватный репозиторий на GitHub
 
-Создайте пустой репозиторий, например `wb-design-landing`, **Private**, без README.
+Создайте пустой репозиторий, например `Surfer-private`, **Private**, без README.
 Затем из папки `landing`:
 
 ```bash
@@ -46,36 +45,37 @@ git remote add origin https://github.com/<user>/<repo>.git
 git push -u origin main
 ```
 
-### 2. Cloudflare Pages
+### 2. Cloudflare Workers
 
-1. Зайдите в Cloudflare Dashboard → `Workers & Pages` → `Create` → `Pages` → `Connect to Git`.
-2. Авторизуйте GitHub и выберите приватный репозиторий `wb-design-landing`.
-3. Настройки сборки:
-   - Framework preset: `None`
-   - Build command: пусто
-   - Build output directory: `/`
-4. `Save and Deploy`. После деплоя будет адрес вида `https://<project>.pages.dev`.
+1. Cloudflare Dashboard → `Workers & Pages` → `Create` → `Connect to Git`.
+2. Авторизуйте GitHub и выберите приватный репозиторий.
+3. Cloudflare сам определит статику и выполнит `npx wrangler deploy`.
+4. После деплоя будет адрес вида `https://<worker>.<subdomain>.workers.dev`.
+
+В репозитории лежит `wrangler.jsonc`: имя воркера, статические ассеты и
+`preview_urls: false`. `.assetsignore` не отдаёт наружу `README.md`, `.gitignore`
+и конфиги.
 
 ### 3. Закрыть сайт через Cloudflare Access
 
-1. Откройте проект в Pages → `Settings` → `General` → `Enable access policy`.
-   Cloudflare создаст Access-приложение для превью и вашего `*.pages.dev`.
-2. Перейдите в `Zero Trust` → `Access` → `Applications` → выберите приложение проекта → `Configure`.
-3. В `Public hostname` удалите wildcard `*` из поддомена и сохраните — так закрывается сам `*.pages.dev`.
-4. В политике доступа (`Policies`) выберите `Allow` и укажите e-mail тех, кому можно открывать сайт.
-5. В настройках входа включите `One-time PIN` — код будет приходить на e-mail.
+1. `Workers & Pages` → выберите воркер → вкладка `Access`.
+2. `Protect this Worker behind Access` → выберите `All traffic`
+   (закрывает и production, и превью).
+3. Политика входа:
+   - `Cloudflare account` — только участники твоего аккаунта (проще всего), или
+   - `Email domain` / конкретные e-mail — для клиентов и коллег.
+4. `Apply Access`.
+
+Альтернативный путь: `Settings` → `Domains & Routes` → у `workers.dev` нажать
+`Enable Cloudflare Access`.
 
 Проверка: откройте сайт в приватном окне — должна появиться страница входа Cloudflare,
 без кода доступа контент не откроется.
 
-> Если позже добавите свой домен: Pages → `Custom domains`, затем создайте отдельное
-> Access-приложение для этого домена. Превью-деплои (`*.<project>.pages.dev`) при необходимости
-> снова закройте через `Settings → Enable access policy`.
-
 ### Стоимость
 
 - GitHub Private — бесплатно.
-- Cloudflare Pages — бесплатно.
+- Cloudflare Workers — бесплатно в пределах лимитов.
 - Cloudflare Access (Zero Trust Free) — бесплатно до 50 пользователей.
 
 > Не коммитьте в репозиторий секреты, куки, токены и реальные персональные данные продавцов.
