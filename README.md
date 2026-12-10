@@ -49,10 +49,8 @@
 
 ## Перед публикацией
 
-1. Замените контакты в `index.html`:
-   - `mailto:hello@example.com` → ваш e-mail
-   - `https://t.me/your_channel` → ваш Telegram
-   - удалите строку `<p class="cta-note">…</p>` с напоминанием
+1. Контакты уже проставлены: `poiskvorov@gmail.com`, `+7 913 961-32-20`, `+7 950 783-81-03`
+   (CTA-блок `#contact` и подвал). Telegram-канал пока не подключён.
 
 2. Проверьте цифры в блоках `hero`, `stats-strip`, `results` (атрибуты `data-count` и текст).
    Сейчас данные взяты из проекта на 24.11.2026 и обезличены.
@@ -94,6 +92,27 @@ git push -u origin main
 В репозитории лежит `wrangler.jsonc`: имя воркера, статические ассеты и
 `preview_urls: false`. `.assetsignore` не отдаёт наружу `README.md`, `.gitignore`
 и конфиги.
+
+### 2.1. Домен poiskvorov.ru
+
+Домен куплен на reg.ru, поэтому зону нужно перенести в Cloudflare:
+
+1. Cloudflare → `Add a site` → `poiskvorov.ru` (план Free), получить пару NS.
+2. reg.ru → домен → `DNS-серверы` → указать NS Cloudflare вместо `ns1/ns2.reg.ru`.
+3. Дождаться статуса зоны `Active`.
+4. Привязать к воркеру: `Workers & Pages` → `surfer-private` → `Settings` →
+   `Domains & Routes` → `Add` → `Custom domain` → `poiskvorov.ru`, затем `www.poiskvorov.ru`.
+
+Альтернатива шагу 4 — прописать в `wrangler.jsonc` и запушить (деплой сам создаст записи):
+
+```jsonc
+"routes": [
+  { "pattern": "poiskvorov.ru", "custom_domain": true },
+  { "pattern": "www.poiskvorov.ru", "custom_domain": true }
+]
+```
+
+До активации зоны эти строки добавлять нельзя — сборка упадёт на `zone not found`.
 
 ### 3. Закрыть сайт через Cloudflare Access
 
