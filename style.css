@@ -15,12 +15,13 @@
   --ink-soft: #555;
   --bg: #ffffff;
   --white: #ffffff;
-  --radius: 7px;
+  --radius: 8px;
   --shadow-sm: 0 2px 10px rgba(51, 51, 51, 0.06);
   --shadow-md: 0 14px 40px rgba(51, 51, 51, 0.1);
   --shadow-lg: 0 24px 70px rgba(51, 51, 51, 0.14);
   --grad: linear-gradient(120deg, var(--lime-bright), var(--lime) 55%, var(--lime-dark));
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 *,
@@ -40,6 +41,7 @@ body {
   background: var(--white);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 img,
@@ -58,7 +60,7 @@ h3 {
   margin: 0 0 0.5em;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 h1 {
@@ -183,6 +185,7 @@ p {
 
 .brand-text strong {
   font-size: 1rem;
+  font-family: var(--font-display);
 }
 
 .brand-text small {
@@ -214,11 +217,14 @@ p {
   background: var(--lime);
   color: var(--ink) !important;
   box-shadow: 0 10px 24px rgba(101, 163, 13, 0.24);
+  transition: all 0.2s ease;
 }
 
 .nav-cta:hover {
   background: var(--lime-dark);
   color: #fff !important;
+  box-shadow: 0 14px 32px rgba(101, 163, 13, 0.32);
+  transform: translateY(-1px);
 }
 
 .nav-toggle {
@@ -230,6 +236,11 @@ p {
   background: #fff;
   padding: 11px 10px;
   cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-toggle:hover {
+  border-color: var(--lime);
 }
 
 .nav-toggle span {
@@ -306,11 +317,12 @@ p {
   font-size: 0.98rem;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, color 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 .btn:hover {
   transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }
 
 .btn-primary {
@@ -720,6 +732,13 @@ p {
   border-radius: calc(var(--radius) * 2);
   box-shadow: var(--shadow-sm);
   overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.step:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(132, 204, 22, 0.25);
 }
 
 .step::before {
@@ -775,11 +794,11 @@ p {
   background: #fff;
   border: 1px solid #e3e3e3;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 .feature:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-md);
   border-color: rgba(132, 204, 22, 0.25);
 }
@@ -1003,11 +1022,12 @@ p {
 }
 
 .cta-card h2 {
-  color: var(--ink);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin-bottom: 0.5em;
 }
 
 .cta-card p {
-  margin: 0;
+  margin: 0 0 1em;
   color: #3f4a1e;
 }
 
@@ -1022,6 +1042,11 @@ p {
   background: #fff;
   color: var(--ink);
   box-shadow: 0 12px 28px rgba(51, 51, 51, 0.16);
+}
+
+.btn-light:hover {
+  box-shadow: 0 16px 36px rgba(51, 51, 51, 0.2);
+  transform: translateY(-1px);
 }
 
 .btn-outline-light {
@@ -1064,6 +1089,7 @@ p {
 .footer-brand strong {
   display: block;
   margin-bottom: 6px;
+  font-family: var(--font-display);
 }
 
 .footer-brand p {

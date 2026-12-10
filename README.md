@@ -1,23 +1,62 @@
-# Лендинг «Дизайн под защитой»
+# Лендинг "Поиск Воров"
 
-Одностраничный статический сайт для продвижения механизма поиска нарушителей
-и защиты дизайна на Wildberries. Без сборки и зависимостей: чистый HTML/CSS/JS.
+Одностраничный статический сайт для продвижения механизма поиска нарушителей и защиты дизайна на Wildberries. Современный дизайн с улучшенными визуальными эффектами.
+
+## Особенности
+
+- **Современный дизайн**: улучшенные шрифты (Inter и Roboto), насыщенная цветовая палитра, градиенты и тени
+- **Адаптивность**: отлично выглядит на всех устройствах
+- **Анимации**: плавные появления элементов и счётчики
+- **Микро-взаимодействия**: ховер-эффекты на кнопках и карточках
+- **Чистый код**: без сборки и зависимостей — только HTML/CSS/JS
 
 ## Файлы
 
-- `index.html` — разметка и тексты.
-- `style.css` — стили и адаптив.
-- `script.js` — мобильное меню, анимации появления и счётчики.
-- `.nojekyll` — для GitHub Pages (на Cloudflare Pages не нужен, но не мешает).
+- `index.html` — разметка и тексты
+- `style.css` — стили и адаптив
+- `script.js` — мобильное меню, анимации появления и счётчики
+- `.nojekyll` — для GitHub Pages (на Cloudflare Pages не нужен, но не мешает)
+- `wrangler.jsonc` — конфигурация Cloudflare Workers
+
+## Настройка
+
+### Шрифты
+
+В файле `style.css` добавлены современные шрифты:
+- **Inter** — для основного текста
+- **Roboto** — для заголовков и брендинга (компактный, вмещает длинные названия)
+
+### Цветовая палитра
+
+- **Зелёный**: `#84cc16`, `#a3e635`, `#65a30d`, `#4d7c0f` — основной акцент
+- **Фиолетовый**: `#4d7c0f` — для градиентов и акцентов
+- **Оранжевый**: `#65a30d`, `#a3e635` — для второстепенных элементов
+- **Серый**: `#777`, `#e3e3e3` — для текста и разделителей
+
+### Анимации
+
+- **Появление элементов**: анимация появления при скролле с использованием IntersectionObserver
+- **Счётчики**: анимированный подсчёт чисел с эффектом easing
+- **Пульсация**: "Мониторинг продолжается" с пульсирующей точкой
+- **Ховер-эффекты**: плавные переходы и подъём элементов
+
+### Микро-взаимодействия
+
+- Кнопки поднимаются при наведении
+- Карточки плавно меняют тень
+- Навигация адаптивная для мобильных устройств
+- Hover-эффекты на всех интерактивных элементах
 
 ## Перед публикацией
 
 1. Замените контакты в `index.html`:
-   - `mailto:hello@example.com` → ваш e-mail;
-   - `https://t.me/your_channel` → ваш Telegram;
-   - удалите строку `<p class="cta-note">…</p>` с напоминанием.
+   - `mailto:hello@example.com` → ваш e-mail
+   - `https://t.me/your_channel` → ваш Telegram
+   - удалите строку `<p class="cta-note">…</p>` с напоминанием
+
 2. Проверьте цифры в блоках `hero`, `stats-strip`, `results` (атрибуты `data-count` и текст).
    Сейчас данные взяты из проекта на 24.11.2026 и обезличены.
+
 3. При необходимости поправьте юридическую оговорку в подвале.
 
 ## Публикация: приватный GitHub + Cloudflare Workers + Access
@@ -25,21 +64,21 @@
 GitHub Pages на Free-аккаунте не работает с приватным репозиторием, а пароля у Pages нет.
 Поэтому используем связку, которая закрывает и код, и сам сайт бесплатно:
 
-- репозиторий на GitHub — **Private**;
-- хостинг — **Cloudflare Workers** (Workers Builds подключается к приватному репо);
-- доступ к сайту — **Cloudflare Access** (вход по e-mail и одноразовому коду).
+- репозиторий на GitHub — **Private**
+- хостинг — **Cloudflare Workers** (Workers Builds подключается к приватному репо)
+- доступ к сайту — **Cloudflare Access** (вход по e-mail и одноразовому коду)
 
 Домен не обязателен: Access теперь можно включить прямо для Worker и его `*.workers.dev`.
 
 ### 1. Приватный репозиторий на GitHub
 
-Создайте пустой репозиторий, например `Surfer-private`, **Private**, без README.
+Создайте пустой репозиторий, например `Search-Thieves-private`, **Private**, без README.
 Затем из папки `landing`:
 
 ```bash
 git init
 git add .
-git commit -m "Landing: защита дизайна на Wildberries"
+git commit -m "Landing: поиск нарушителей на Wildberries"
 git branch -M main
 git remote add origin https://github.com/<user>/<repo>.git
 git push -u origin main
@@ -90,3 +129,50 @@ python -m http.server 8080
 ```
 
 и откройте `http://localhost:8080`.
+
+## Технические детали
+
+### CSS переменные
+
+Все цвета и размеры определены в `:root` для легкой настройки:
+
+```css
+--lime: #84cc16;
+--lime-bright: #a3e635;
+--lime-dark: #65a30d;
+--lime-deep: #4d7c0f;
+--lime-soft: rgba(132, 204, 22, 0.12);
+--lime-tint: #f5fbe8;
+--magenta: var(--lime-deep);
+--purple: var(--lime-deep);
+--orange: var(--lime-dark);
+--green: var(--lime-dark);
+--line: #e3e3e3;
+--muted: #777;
+--ink: #333;
+--ink-soft: #555;
+--bg: #ffffff;
+--white: #ffffff;
+--radius: 8px;
+--shadow-sm: 0 2px 10px rgba(51, 51, 51, 0.06);
+--shadow-md: 0 14px 40px rgba(51, 51, 51, 0.1);
+--shadow-lg: 0 24px 70px rgba(51, 51, 51, 0.14);
+--grad: linear-gradient(120deg, var(--lime-bright), var(--lime) 55%, var(--lime-dark));
+--font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+--font-display: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+```
+
+### JavaScript
+
+Скрипт содержит:
+- Логику мобильного меню
+- Анимацию появления элементов при скролле
+- Анимированный подсчёт чисел
+
+Все функции используют `requestAnimationFrame` для плавной анимации.
+
+## Дополнительные ресурсы
+
+- [Cloudflare Workers Documentation](https://developers.cloudflare.com/workers/)
+- [GitHub Pages Documentation](https://docs.github.com/en/pages)
+- [Cloudflare Access Documentation](https://developers.cloudflare.com/cloudflare-one/identity/access/)
