@@ -103,16 +103,22 @@ git push -u origin main
 4. Привязать к воркеру: `Workers & Pages` → `surfer-private` → `Settings` →
    `Domains & Routes` → `Add` → `Custom domain` → `poiskvorov.ru`, затем `www.poiskvorov.ru`.
 
-Альтернатива шагу 4 — прописать в `wrangler.jsonc` и запушить (деплой сам создаст записи):
+Альтернатива шагу 4 — прописать в `wrangler.jsonc` и запушить. Рабочий вариант — маршруты зоны
+(используют уже существующие проксированные DNS-записи):
 
 ```jsonc
 "routes": [
-  { "pattern": "poiskvorov.ru", "custom_domain": true },
-  { "pattern": "www.poiskvorov.ru", "custom_domain": true }
+  { "pattern": "poiskvorov.ru/*", "zone_name": "poiskvorov.ru" },
+  { "pattern": "www.poiskvorov.ru/*", "zone_name": "poiskvorov.ru" }
 ]
 ```
 
 До активации зоны эти строки добавлять нельзя — сборка упадёт на `zone not found`.
+
+Вариант с `"custom_domain": true` при импорте зоны не сработает: `Add a site` переносит
+старые A-записи reg.ru (парковка) и GitHub Pages, а воркер отказывается привязывать хост
+с чужими записями (`code: 100117, Hostname already has externally managed DNS records`).
+Тогда сначала нужно удалить эти записи в DNS-панели Cloudflare, либо оставить маршруты.
 
 ### 3. Закрыть сайт через Cloudflare Access
 

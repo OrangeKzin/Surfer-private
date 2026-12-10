@@ -9,5 +9,9 @@
     "directory": "."
   },
   "workers_dev": true,
-  "preview_urls": false
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "poiskvorov.ru/*", "zone_name": "poiskvorov.ru" },
+    { "pattern": "www.poiskvorov.ru/*", "zone_name": "poiskvorov.ru" }
+  ]
 }
