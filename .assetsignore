@@ -1,6 +1,7 @@
 .git
 .gitignore
 README.md
+AGENTS.md
 wrangler.jsonc
 .assetsignore
 .nojekyll
