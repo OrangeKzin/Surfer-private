@@ -28,10 +28,15 @@
 
 ### Цветовая палитра
 
-- **Зелёный**: `#84cc16`, `#a3e635`, `#65a30d`, `#4d7c0f` — основной акцент
-- **Фиолетовый**: `#4d7c0f` — для градиентов и акцентов
-- **Оранжевый**: `#65a30d`, `#a3e635` — для второстепенных элементов
-- **Серый**: `#777`, `#e3e3e3` — для текста и разделителей
+- **Золотой**: `#f0c95a`, `#d9a92c`, `#9a6b0a`, `#6f4c05` — основной акцент
+- **Тёмный**: `#1b1610`, `#261f14` — контрастные секции (кейс, подвал)
+- **Кремовый**: `#faf6ee`, `#f3ead9`, `#fbf3dd` — фоны секций
+- **Серый**: `#7c7364`, `#e8dfcc` — текст и разделители
+
+Секции чередуются по фону: кремовый герой, тёмная полоса цифр, белая проблема,
+тёмный кейс, кремовые документы, золотистое авторство, белые юристы и золотой блок контактов.
+Разметка изображений — `figure.media-frame` + `img.media-img`; файлы лежат в `IMG/`
+(сейчас — сгенерированные заглушки, заменяются реальными скриншотами с теми же именами).
 
 ### Анимации
 
@@ -162,29 +167,27 @@ python -m http.server 8080
 Все цвета и размеры определены в `:root` для легкой настройки:
 
 ```css
---lime: #84cc16;
---lime-bright: #a3e635;
---lime-dark: #65a30d;
---lime-deep: #4d7c0f;
---lime-soft: rgba(132, 204, 22, 0.12);
---lime-tint: #f5fbe8;
---magenta: var(--lime-deep);
---purple: var(--lime-deep);
---orange: var(--lime-dark);
---green: var(--lime-dark);
---line: #e3e3e3;
---muted: #777;
---ink: #333;
---ink-soft: #555;
---bg: #ffffff;
+--gold: #d9a92c;
+--gold-bright: #f0c95a;
+--gold-deep: #9a6b0a;
+--gold-dark: #6f4c05;
+--gold-soft: rgba(217, 169, 44, 0.14);
+--gold-tint: #fbf3dd;
+--cream: #faf6ee;
+--cream-deep: #f3ead9;
+--dark: #1b1610;
+--dark-soft: #261f14;
+--line: #e8dfcc;
+--muted: #7c7364;
+--ink: #231f18;
+--ink-soft: #574f42;
 --white: #ffffff;
---radius: 8px;
---shadow-sm: 0 2px 10px rgba(51, 51, 51, 0.06);
---shadow-md: 0 14px 40px rgba(51, 51, 51, 0.1);
---shadow-lg: 0 24px 70px rgba(51, 51, 51, 0.14);
---grad: linear-gradient(120deg, var(--lime-bright), var(--lime) 55%, var(--lime-dark));
+--radius: 16px;
+--shadow-sm: 0 4px 18px rgba(35, 31, 24, 0.06);
+--shadow-md: 0 18px 46px rgba(35, 31, 24, 0.1);
+--shadow-lg: 0 30px 80px rgba(35, 31, 24, 0.16);
 --font: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
---font-display: 'Roboto', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+--font-display: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 ```
 
 ### JavaScript
