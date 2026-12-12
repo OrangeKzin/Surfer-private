@@ -93,7 +93,7 @@ p {
 }
 
 .section {
-  padding: clamp(68px, 8.5vw, 124px) 0;
+  padding: clamp(70px, 7vw, 120px) 0;
 }
 
 .section-lead {
@@ -677,11 +677,13 @@ p {
 
 .media-img {
   display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
   border-radius: 11px;
   background: var(--cream);
+  margin: 0 auto;
 }
 
 .media-img--tall {
