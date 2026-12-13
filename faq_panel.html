@@ -1,0 +1,425 @@
+<!-- =====================================================================
+     FAQ «Частые вопросы» — самодостаточный блок для вставки в HTML-панель.
+     Внутри: JSON-LD (FAQPage) + стили + разметка + скрипт аккордеона.
+     Ничего внешнего не требует: классы изолированы префиксом .pv-faq-.
+     На самом лендинге стили лежат в style.css, скрипт — в script.js.
+     ===================================================================== -->
+
+<!-- 1) Микроразметка. Правильнее — в <head> страницы; в <body> тоже валидно. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Как заблокировать карточку конкурента на Вайлдберриз, если украли фото или дизайн принта?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Официальный путь — подать жалобу через Цифровой арбитраж или раздел «Обращения правообладателей» в личном кабинете. Если нарушений единицы, это можно сделать вручную. Но когда карточки-клоны появляются десятками, ручная подача претензий перестаёт работать, а поддержка отвечает шаблонами. Мы автоматизируем массовый мониторинг маркетплейсов, фиксируем доказательства и помогаем получить определение суда о блокировке контента за 2–3 дня."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Какие документы нужны для Цифрового арбитража WB?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Для обращения в Цифровой арбитраж Wildberries требуется пакет из 4–5 документов в формате PDF: заявление правообладателя, лицензионный договор или договор авторского заказа с приложением спорного дизайна, акты приёма-передачи, а также корректная фиксация нарушений (скриншоты карточки с датой, временем, артикулом и реквизитами продавца). Наша система собирает этот комплект автоматически по реестру нарушителей."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли наказать продавца из Китая за копирование дизайна?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Кратко — взыскать деньги практически невозможно. Продавцы из Китая находятся вне российской юрисдикции: для суда с ними потребуются нотариальные переводы, апостили, поиск местных юристов и обращение в китайский суд, что не окупится. Самый эффективный и быстрый способ защитить продажи в этом случае — оперативная блокировка карточки нарушителя через кабинет правообладателя Ozon или по судебному определению на WB."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как доказать авторское право на принт или дизайн, если нет патента?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Регистрировать авторское право в Роспатенте не требуется — оно возникает в момент создания произведения. Для защиты на маркетплейсах нужны первичные документы: договор с дизайнером (авторского заказа или об отчуждении исключительного права), технические задания, исходники файлов с датой создания, публикации в соцсетях или депонирование дизайна. Важно, чтобы каждый принт был оформлен как отдельное приложение к договору."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Как быстро удаляют карточки нарушителей на Ozon?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "На Ozon работает удобный кабинет бренда и система бренд-контроля. При наличии правильно оформленных первичных документов и зафиксированных скриншотов обращение правообладателя рассматривается быстро, и карточка с контрафактом или чужим дизайном блокируется практически моментально. Мы помогаем выявить все копии по бренду и подготовить доказательную базу для массовой отправки."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Сколько стоит взыскать компенсацию за нарушение авторских прав на маркетплейсах?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "По закону (ст. 1301 ГК РФ) правообладатель может требовать через суд от 10 000 до 5 000 000 рублей за каждый случай незаконного использования дизайна. Итоговая сумма зависит от масштаба продаж нарушителя и позиции вашего юриста. Мы берем на себя техническую часть: парсинг маркетплейсов, сбор ИНН и юрлиц, фиксацию доказательств и формирование реестра для досудебной претензии и иска."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Зачем нужен ваш сервис, если у нас уже есть штатный юрист?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Мы не заменяем юриста, а снимаем с него рутину. Чтобы подготовить претензии по 50 нарушителям, специалисту придётся потратить несколько дней на ручной поиск копий, скриншоты, выписки реквизитов и вёрстку PDF. Наша система делает сбор доказательств автоматически за считаные минуты: юрист получает готовую таблицу нарушений и сформированные по вашим шаблонам документы, которые остаётся только проверить и подать."
+      }
+    }
+  ]
+}
+</script>
+
+<!-- 2) Стили. Изолированы в .pv-faq-section, от темы панели не зависят. -->
+<style>
+.pv-faq-section {
+  --pv-gold: #c9972f;
+  --pv-cream: #fbf7eb;
+  --pv-ink: #333333;
+  --pv-white: #ffffff;
+  --pv-line: #ebebeb;
+  --pv-shadow: 0 8px 24px rgba(51, 51, 51, 0.08);
+  box-sizing: border-box;
+  padding: clamp(40px, 6vw, 80px) clamp(16px, 4vw, 48px);
+  border-radius: 16px;
+  background: var(--pv-cream);
+  color: var(--pv-ink);
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pv-faq-section *,
+.pv-faq-section *::before,
+.pv-faq-section *::after {
+  box-sizing: border-box;
+}
+
+.pv-faq-wrap {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.pv-faq-head {
+  margin: 0 0 clamp(24px, 3.2vw, 40px);
+}
+
+.pv-faq-eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pv-gold);
+}
+
+.pv-faq-title {
+  margin: 0;
+  font-family: Manrope, Inter, "Segoe UI", Arial, sans-serif;
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: var(--pv-ink);
+}
+
+.pv-faq {
+  display: grid;
+  gap: 12px;
+}
+
+.pv-faq-item {
+  border: 1px solid var(--pv-line);
+  border-radius: 14px;
+  background: var(--pv-white);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pv-faq-item:hover {
+  border-color: var(--pv-gold);
+}
+
+.pv-faq-item[open] {
+  border-color: var(--pv-gold);
+  box-shadow: var(--pv-shadow);
+}
+
+.pv-faq-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 24px;
+  border-radius: 14px;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pv-faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.pv-faq-summary:focus-visible {
+  outline: 2px solid var(--pv-gold);
+  outline-offset: 2px;
+}
+
+.pv-faq-question {
+  margin: 0;
+  min-width: 0;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 1.06rem;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--pv-ink);
+  overflow-wrap: break-word;
+}
+
+.pv-faq-icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--pv-line);
+  border-radius: 50%;
+  background: var(--pv-white);
+  color: var(--pv-gold);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pv-faq-icon::before,
+.pv-faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.pv-faq-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.pv-faq-item[open] .pv-faq-icon {
+  background: var(--pv-gold);
+  border-color: var(--pv-gold);
+  color: var(--pv-white);
+}
+
+.pv-faq-item[open] .pv-faq-icon::after {
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(90deg) scaleY(0);
+}
+
+.pv-faq-panel {
+  height: var(--pv-faq-h, auto);
+  overflow: hidden;
+  transition: height 0.3s ease;
+}
+
+.pv-faq-panel__inner {
+  padding: 0 24px 22px;
+}
+
+.pv-faq-answer {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--pv-line);
+  color: var(--pv-ink);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .pv-faq-summary {
+    gap: 14px;
+    padding: 18px;
+  }
+
+  .pv-faq-panel__inner {
+    padding: 0 18px 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .pv-faq-summary {
+    padding: 16px;
+  }
+
+  .pv-faq-panel__inner {
+    padding: 0 16px 18px;
+  }
+
+  .pv-faq-question {
+    font-size: 0.98rem;
+  }
+
+  .pv-faq-icon {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-faq-panel {
+    transition: none;
+  }
+}
+</style>
+
+<!-- 3) Разметка. Ответы лежат в DOM сразу, скрывает их сам <details>. -->
+<section class="pv-faq-section" id="faq" aria-labelledby="faq-title">
+  <div class="pv-faq-wrap">
+    <div class="pv-faq-head">
+      <span class="pv-faq-eyebrow">FAQ</span>
+      <h2 class="pv-faq-title" id="faq-title">Частые вопросы</h2>
+    </div>
+
+    <div class="pv-faq">
+      <details class="pv-faq-item">
+        <summary class="pv-faq-summary">
+          <h3 class="pv-faq-question">Как заблокировать карточку конкурента на Вайлдберриз, если украли фото или дизайн принта?</h3>
+          <span class="pv-faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="pv-faq-panel">
+          <div class="pv-faq-panel__inner">
+            <p class="pv-faq-answer">Официальный путь — подать жалобу через Цифровой арбитраж или раздел «Обращения правообладателей» в личном кабинете. Если нарушений единицы, это можно сделать вручную. Но когда карточки-клоны появляются десятками, ручная подача претензий перестаёт работать, а поддержка отвечает шаблонами. Мы автоматизируем массовый мониторинг маркетплейсов, фиксируем доказательства и помогаем получить определение суда о блокировке контента за 2–3 дня.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="pv-faq-item">
+        <summary class="pv-faq-summary">
+          <h3 class="pv-faq-question">Какие документы нужны для Цифрового арбитража WB?</h3>
+          <span class="pv-faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="pv-faq-panel">
+          <div class="pv-faq-panel__inner">
+            <p class="pv-faq-answer">Для обращения в Цифровой арбитраж Wildberries требуется пакет из 4–5 документов в формате PDF: заявление правообладателя, лицензионный договор или договор авторского заказа с приложением спорного дизайна, акты приёма-передачи, а также корректная фиксация нарушений (скриншоты карточки с датой, временем, артикулом и реквизитами продавца). Наша система собирает этот комплект автоматически по реестру нарушителей.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="pv-faq-item">
+        <summary class="pv-faq-summary">
+          <h3 class="pv-faq-question">Можно ли наказать продавца из Китая за копирование дизайна?</h3>
+          <span class="pv-faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="pv-faq-panel">
+          <div class="pv-faq-panel__inner">
+            <p class="pv-faq-answer">Кратко — взыскать деньги практически невозможно. Продавцы из Китая находятся вне российской юрисдикции: для суда с ними потребуются нотариальные переводы, апостили, поиск местных юристов и обращение в китайский суд, что не окупится. Самый эффективный и быстрый способ защитить продажи в этом случае — оперативная блокировка карточки нарушителя через кабинет правообладателя Ozon или по судебному определению на WB.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="pv-faq-item">
+        <summary class="pv-faq-summary">
+          <h3 class="pv-faq-question">Как доказать авторское право на принт или дизайн, если нет патента?</h3>
+          <span class="pv-faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="pv-faq-panel">
+          <div class="pv-faq-panel__inner">
+            <p class="pv-faq-answer">Регистрировать авторское право в Роспатенте не требуется — оно возникает в момент создания произведения. Для защиты на маркетплейсах нужны первичные документы: договор с дизайнером (авторского заказа или об отчуждении исключительного права), технические задания, исходники файлов с датой создания, публикации в соцсетях или депонирование дизайна. Важно, чтобы каждый принт был оформлен как отдельное приложение к договору.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="pv-faq-item">
+        <summary class="pv-faq-summary">
+          <h3 class="pv-faq-question">Как быстро удаляют карточки нарушителей на Ozon?</h3>
+          <span class="pv-faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="pv-faq-panel">
+          <div class="pv-faq-panel__inner">
+            <p class="pv-faq-answer">На Ozon работает удобный кабинет бренда и система бренд-контроля. При наличии правильно оформленных первичных документов и зафиксированных скриншотов обращение правообладателя рассматривается быстро, и карточка с контрафактом или чужим дизайном блокируется практически моментально. Мы помогаем выявить все копии по бренду и подготовить доказательную базу для массовой отправки.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="pv-faq-item">
+        <summary class="pv-faq-summary">
+          <h3 class="pv-faq-question">Сколько стоит взыскать компенсацию за нарушение авторских прав на маркетплейсах?</h3>
+          <span class="pv-faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="pv-faq-panel">
+          <div class="pv-faq-panel__inner">
+            <p class="pv-faq-answer">По закону (ст. 1301 ГК РФ) правообладатель может требовать через суд от 10 000 до 5 000 000 рублей за каждый случай незаконного использования дизайна. Итоговая сумма зависит от масштаба продаж нарушителя и позиции вашего юриста. Мы берем на себя техническую часть: парсинг маркетплейсов, сбор ИНН и юрлиц, фиксацию доказательств и формирование реестра для досудебной претензии и иска.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="pv-faq-item">
+        <summary class="pv-faq-summary">
+          <h3 class="pv-faq-question">Зачем нужен ваш сервис, если у нас уже есть штатный юрист?</h3>
+          <span class="pv-faq-icon" aria-hidden="true"></span>
+        </summary>
+        <div class="pv-faq-panel">
+          <div class="pv-faq-panel__inner">
+            <p class="pv-faq-answer">Мы не заменяем юриста, а снимаем с него рутину. Чтобы подготовить претензии по 50 нарушителям, специалисту придётся потратить несколько дней на ручной поиск копий, скриншоты, выписки реквизитов и вёрстку PDF. Наша система делает сбор доказательств автоматически за считаные минуты: юрист получает готовую таблицу нарушений и сформированные по вашим шаблонам документы, которые остаётся только проверить и подать.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 4) Плавное раскрытие. Без JS аккордеон работает нативно. -->
+<script>
+(function () {
+  "use strict";
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll(".pv-faq-item"));
+
+  items.forEach(function (item) {
+    var summary = item.querySelector(".pv-faq-summary");
+    var panel = item.querySelector(".pv-faq-panel");
+    if (!summary || !panel) return;
+
+    var expanded = item.open;
+    var timer = null;
+
+    function setHeight(value) {
+      panel.style.setProperty("--pv-faq-h", value);
+    }
+
+    summary.addEventListener("click", function (event) {
+      event.preventDefault();
+      if (reduceMotion) {
+        expanded = !expanded;
+        item.open = expanded;
+        return;
+      }
+      window.clearTimeout(timer);
+      if (expanded) {
+        expanded = false;
+        setHeight(panel.scrollHeight + "px");
+        void panel.offsetHeight;
+        setHeight("0px");
+        timer = window.setTimeout(function () {
+          if (expanded) return;
+          item.open = false;
+          setHeight("auto");
+        }, 320);
+      } else {
+        expanded = true;
+        item.open = true;
+        setHeight("0px");
+        void panel.offsetHeight;
+        setHeight(panel.scrollHeight + "px");
+        timer = window.setTimeout(function () {
+          if (expanded) setHeight("auto");
+        }, 320);
+      }
+    });
+  });
+})();
+</script>

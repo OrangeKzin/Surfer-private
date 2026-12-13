@@ -80,4 +80,48 @@
   } else {
     counters.forEach(animateCounter);
   }
+
+  var faqItems = Array.prototype.slice.call(document.querySelectorAll(".pv-faq-item"));
+  faqItems.forEach(function (item) {
+    var summary = item.querySelector(".pv-faq-summary");
+    var panel = item.querySelector(".pv-faq-panel");
+    if (!summary || !panel) return;
+
+    var expanded = item.open;
+    var timer = null;
+
+    function setHeight(value) {
+      panel.style.setProperty("--pv-faq-h", value);
+    }
+
+    summary.addEventListener("click", function (event) {
+      event.preventDefault();
+      if (reduceMotion) {
+        expanded = !expanded;
+        item.open = expanded;
+        return;
+      }
+      window.clearTimeout(timer);
+      if (expanded) {
+        expanded = false;
+        setHeight(panel.scrollHeight + "px");
+        void panel.offsetHeight;
+        setHeight("0px");
+        timer = window.setTimeout(function () {
+          if (expanded) return;
+          item.open = false;
+          setHeight("auto");
+        }, 320);
+      } else {
+        expanded = true;
+        item.open = true;
+        setHeight("0px");
+        void panel.offsetHeight;
+        setHeight(panel.scrollHeight + "px");
+        timer = window.setTimeout(function () {
+          if (expanded) setHeight("auto");
+        }, 320);
+      }
+    });
+  });
 })();
